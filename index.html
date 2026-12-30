@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FBE | Política de Privacidade</title>
+  <meta name="description" content="Como a Federação Brasileira dos Estudantes coleta, usa e protege dados pessoais.">
+  <style>
+    :root { --fundo:#2D2D2D; --cartao:#353535; --campo:#404040; --borda:#7A7B80; --verde:#00FFBA; --azul:#1237B9; --amarelo:#FFCC00; --texto:#FFFFFF; --suave:#D6D6D8; --escuro:#2D2D2D; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: clip; background: var(--fundo); color: var(--texto); font-family: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.5; }
+    svg { display: block; }
+    a { color: var(--texto); text-underline-offset: 3px; }
+    a:hover { color: var(--verde); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+    .icone { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .largura { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .pular { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 10px 16px; background: var(--verde); color: var(--escuro); border-radius: 10px; }
+    .pular:focus { top: 12px; }
+    .pular:hover { color: var(--escuro); }
+
+    /* Menu, igual ao da página inicial */
+    header { position: relative; z-index: 5; padding-top: 20px; }
+    .barra { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px 12px 22px; background: var(--cartao); border: 1.5px solid var(--verde); border-radius: 24px; }
+    .marca-menu { flex: none; }
+    .marca-menu svg { width: 96px; height: auto; }
+    #menu ul { display: flex; align-items: center; gap: 26px; list-style: none; font-weight: 600; }
+    #menu a { text-decoration: none; }
+    .acoes { display: flex; align-items: center; gap: 10px; }
+    .menu-botao { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; color: var(--texto); background: var(--campo); border: 1.5px solid var(--borda); border-radius: 12px; cursor: pointer; }
+    .botao { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 26px; font: inherit; font-weight: 700; text-align: center; text-decoration: none; border: 1.5px solid var(--verde); border-radius: 14px; cursor: pointer; }
+    .cheio { color: var(--escuro); background: var(--verde); }
+    .cheio:hover { color: var(--escuro); filter: brightness(0.92); }
+    .vazado { color: var(--texto); background: var(--cartao); }
+    .acoes .botao { min-height: 44px; padding: 0 20px; }
+    .so-celular { display: none; }
+
+    /* Abertura */
+    .abertura { position: relative; overflow: hidden; margin-top: 20px; padding: 84px 16px 92px; text-align: center; border-bottom: 1.5px solid var(--verde); }
+    .mosaico { position: absolute; height: auto; pointer-events: none; }
+    .mosaico-topo { top: 0; right: 0; width: clamp(110px, 20vw, 270px); }
+    .mosaico-base { left: 0; bottom: 0; width: clamp(110px, 20vw, 270px); }
+    .abertura > div { position: relative; z-index: 1; }
+    h1 { font-size: clamp(2.3rem, 7vw, 4.6rem); line-height: 1.05; letter-spacing: -0.03em; }
+    h1 em, h2 em { font-style: normal; color: var(--verde); }
+    .abertura p { max-width: 560px; margin: 16px auto 24px; font-size: 1.15rem; color: var(--suave); }
+    .data { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; font-size: 0.95rem; font-weight: 700; background: var(--azul); border-radius: 999px; }
+    .data .icone { width: 18px; height: 18px; }
+
+    /* Resumo em cartões */
+    .resumo { padding-top: 64px; }
+    h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; }
+    .titulo { margin-bottom: 30px; text-align: center; }
+    .titulo p { margin-top: 8px; color: var(--suave); }
+    .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; list-style: none; }
+    .destaque-card { position: relative; overflow: hidden; padding: 28px 22px 24px; background: var(--cartao); border: 1.5px solid var(--borda); border-radius: 24px; }
+    .destaque-card::before { content: ""; position: absolute; top: 0; right: 0; width: 72px; height: 72px; background: var(--cor); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+    .selo { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-bottom: 18px; color: var(--verde); background: var(--campo); border-radius: 14px; }
+    .selo .icone { width: 28px; height: 28px; }
+    .destaque-card h3 { margin-bottom: 6px; font-size: 1.2rem; line-height: 1.25; }
+    .destaque-card p { color: var(--suave); }
+
+    /* Sumário e texto */
+    .corpo { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 40px; align-items: start; padding-top: 72px; }
+    .sumario { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 8px 12px 12px; background: var(--cartao); border: 1.5px solid var(--verde); border-radius: 24px; }
+    .sumario summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; font-weight: 700; font-size: 1.1rem; list-style: none; cursor: pointer; }
+    .sumario summary::-webkit-details-marker { display: none; }
+    .sumario summary .icone { transition: transform .2s; }
+    .sumario details[open] summary .icone { transform: rotate(180deg); }
+    .sumario ol { list-style: none; counter-reset: item; }
+    .sumario li { counter-increment: item; }
+    .sumario a { display: flex; gap: 10px; padding: 6px 10px; font-size: 0.95rem; line-height: 1.35; color: var(--suave); text-decoration: none; border-radius: 10px; }
+    .sumario a::before { content: counter(item, decimal-leading-zero); flex: none; font-weight: 700; color: var(--verde); font-variant-numeric: tabular-nums; }
+    .sumario a:hover { color: var(--texto); background: var(--campo); }
+    .sumario a[aria-current="true"] { color: var(--escuro); background: var(--verde); font-weight: 700; }
+    .sumario a[aria-current="true"]::before { color: var(--escuro); }
+
+    .texto { counter-reset: secao; display: grid; gap: 18px; }
+    .texto section { counter-increment: secao; scroll-margin-top: 16px; padding: 34px 40px; background: var(--cartao); border-radius: 24px; overflow-wrap: break-word; }
+    .texto h2 { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; font-size: 1.5rem; }
+    .texto h2::before { content: counter(secao, decimal-leading-zero); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex: none; font-size: 1.1rem; color: var(--escuro); background: var(--verde); border-radius: 14px; }
+    .texto section:nth-child(3n+2) h2::before { color: var(--texto); background: var(--azul); }
+    .texto section:nth-child(3n) h2::before { background: var(--amarelo); }
+    .texto p, .texto li, .texto dd { color: var(--suave); line-height: 1.65; }
+    .texto p + p, .texto ul + p, .texto p + ul, .texto p + dl, .texto dl + p, .texto .nota { margin-top: 14px; }
+    .texto strong { color: var(--texto); }
+    .texto ul { list-style: none; display: grid; gap: 8px; }
+    .texto ul li { position: relative; padding-left: 24px; }
+    .texto ul li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 9px; height: 9px; background: var(--verde); }
+    .texto ul.nao li::before { background: var(--amarelo); }
+    .usos { display: grid; gap: 10px; }
+    .usos > div { padding: 14px 18px; background: var(--campo); border-radius: 14px; }
+    .usos dt { font-weight: 700; }
+    .usos .base { display: inline-block; margin-top: 8px; padding: 2px 12px; font-size: 0.875rem; font-weight: 700; color: var(--texto); background: var(--azul); border-radius: 999px; }
+    .nota { padding: 14px 18px; background: var(--campo); border-left: 5px solid var(--amarelo); border-radius: 4px 14px 14px 4px; }
+    .texto .nota p { color: var(--texto); }
+
+    /* Convite final */
+    .convite { position: relative; overflow: hidden; margin-top: 72px; padding: 52px 24px; text-align: center; background: var(--cartao); border: 1.5px solid var(--verde); border-radius: 24px; }
+    .convite::before, .convite::after { content: ""; position: absolute; width: 96px; height: 96px; }
+    .convite::before { top: 0; left: 0; background: var(--azul); border-radius: 0 0 100% 0; }
+    .convite::after { bottom: 0; right: 0; background: var(--amarelo); border-radius: 100% 0 0 0; }
+    .convite p { max-width: 520px; margin: 10px auto 0; color: var(--suave); }
+    .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+
+    /* Rodapé, igual ao das outras páginas */
+    footer { padding: 56px 0 24px; font-size: 0.875rem; text-align: center; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; row-gap: 10px; max-width: 780px; margin: 0 auto; padding-bottom: 16px; border-bottom: 1.5px solid var(--verde); font-weight: 600; }
+    .links > * { display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+    .links > * + * { border-left: 1.5px solid var(--verde); }
+    .links a { text-decoration: none; }
+    .links a[aria-current="page"] { color: var(--verde); }
+    .links .logo-mini { width: 62px; height: auto; }
+    .direitos { margin-top: 12px; line-height: 1.6; color: var(--suave); }
+    .direitos span { display: block; }
+
+    @media (max-width: 1080px) {
+      .menu-botao { display: flex; }
+      #menu { display: none; position: absolute; left: -1.5px; right: -1.5px; top: calc(100% + 8px); padding: 8px 22px; background: var(--cartao); border: 1.5px solid var(--verde); border-radius: 20px; }
+      #menu.aberto { display: block; }
+      #menu ul { flex-direction: column; align-items: stretch; gap: 0; }
+      #menu a { display: block; padding: 11px 0; }
+    }
+    @media (max-width: 900px) {
+      .grade { grid-template-columns: repeat(2, 1fr); }
+      .corpo { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 56px; }
+      .sumario { position: static; max-height: none; }
+    }
+    @media (max-width: 600px) {
+      .acoes .cadastre { display: none; }
+      .so-celular { display: block; }
+      .barra { padding-left: 14px; }
+      .marca-menu svg { width: 78px; }
+      .abertura { padding: 96px 8px 124px; }
+      .mosaico-topo, .mosaico-base { width: 100px; }
+      .data { font-size: 0.85rem; }
+      .convite { padding: 72px 20px; }
+      .convite::before, .convite::after { width: 56px; height: 56px; }
+      .grade { grid-template-columns: 1fr; }
+      .texto section { padding: 26px 20px; }
+      .texto h2 { align-items: flex-start; gap: 12px; font-size: 1.3rem; }
+      .texto h2::before { width: 40px; height: 40px; font-size: 0.95rem; border-radius: 12px; }
+      .botoes .botao { width: 100%; }
+      .links > * { padding: 0 10px; }
+      .links > * + * { border-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sumario summary .icone { transition: none; } }
+    @media print {
+      :root { --fundo: #fff; --cartao: #fff; --campo: #fff; --texto: #000; --suave: #222; --verde: #000; }
+      header, .pular, .mosaico, .sumario, .resumo, .convite, .links { display: none; }
+      .corpo { display: block; padding-top: 0; }
+      .abertura { padding: 0 0 16px; }
+      .data, .usos .base { color: #000; background: none; padding: 0; }
+      .texto section { padding: 16px 0; }
+      .texto h2::before { color: #000 !important; background: none !important; width: auto; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Desenhos usados pelo logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="rastro" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#00FFBA" stop-opacity="0"/>
+        <stop offset="1" stop-color="#00FFBA"/>
+      </linearGradient>
+      <linearGradient id="globo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#009CF5"/>
+        <stop offset="1" stop-color="#1237B9"/>
+      </linearGradient>
+      <g id="marca">
+        <rect x="100" y="78" width="402" height="459" fill="url(#rastro)"/>
+        <path fill="#00FFBA" d="M500 78H791V158H600V268H755V348H600V537H500Z"/>
+        <path fill="#00FFBA" fill-rule="evenodd" d="M808 78H1000C1090 78 1143 130 1143 205C1143 250 1122 282 1092 300C1132 317 1155 357 1155 412C1155 490 1095 537 1005 537H808ZM903 158V262H990C1025 262 1047 243 1047 210C1047 178 1025 158 990 158ZM903 342V456H995C1037 456 1061 435 1061 399C1061 364 1037 342 995 342Z"/>
+        <path fill="#00FFBA" d="M1180 78H1455V158H1274V268H1434V348H1274V456H1455V537H1180Z"/>
+        <path fill="#FFCC00" stroke="#FFCC00" stroke-width="16" stroke-linejoin="round" d="M183 310L494 96V520Z"/>
+        <path fill="#2D2D2D" d="M502 193A120 120 0 0 0 502 433Z"/>
+        <circle cx="502" cy="313" r="90" fill="url(#globo)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="largura">
+    <div class="barra">
+      <a class="marca-menu" href="index.html" aria-label="FBE, página inicial">
+        <svg viewBox="100 75 1360 466" aria-hidden="true"><use href="#marca"/></svg>
+      </a>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#federacao">A Federação</a></li>
+          <li><a href="index.html#mural">Mural</a></li>
+          <li><a href="index.html#participar">Como participar</a></li>
+          <li><a href="liderancas.html">Lideranças</a></li>
+          <li><a href="index.html#comunidade">Comunidade</a></li>
+          <li class="so-celular"><a href="cadastro.html">Cadastre-se</a></li>
+        </ul>
+      </nav>
+      <div class="acoes">
+        <a class="botao vazado cadastre" href="cadastro.html">Cadastre-se</a>
+        <a class="botao cheio" href="login.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 21.5v-2c0-3 2.5-5 5.5-5h6c3 0 5.5 2 5.5 5v2z"/></svg>Entrar</a>
+        <button type="button" class="menu-botao" id="menu-botao" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura">
+      <svg class="mosaico mosaico-topo" viewBox="0 0 300 200" aria-hidden="true"><path fill="var(--texto)" d="M200 100H100A100 100 0 0 1 200 0Z"/><rect x="200" y="0" width="100" height="100" fill="var(--amarelo)"/><path fill="var(--azul)" d="M300 100H200A100 100 0 0 0 300 200Z"/><path fill="var(--amarelo)" d="M200 200H100A100 100 0 0 1 200 100Z"/><rect x="135" y="35" width="30" height="30" fill="var(--azul)"/><rect x="40" y="120" width="40" height="40" fill="var(--texto)"/></svg>
+      <svg class="mosaico mosaico-base" viewBox="0 100 300 300" aria-hidden="true"><path fill="var(--amarelo)" d="M0 200H100A100 100 0 0 0 0 100Z"/><path fill="var(--azul)" d="M100 200H0A100 100 0 0 0 100 300Z"/><rect x="100" y="200" width="100" height="100" fill="var(--amarelo)"/><rect x="0" y="330" width="40" height="40" fill="var(--texto)"/><path fill="var(--azul)" d="M200 300H100A100 100 0 0 0 200 400Z"/><circle cx="250" cy="350" r="25" fill="var(--texto)"/></svg>
+      <div>
+        <h1>Política de <em>Privacidade</em></h1>
+        <p>Quais dados a Federação Brasileira dos Estudantes coleta, para que usa e quais são os seus direitos.</p>
+        <span class="data"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/></svg><span>Última atualização: <time datetime="2026-12-30">30 de dezembro de 2026</time></span></span>
+      </div>
+    </section>
+
+    <section class="resumo largura" aria-labelledby="titulo-resumo">
+      <div class="titulo">
+        <h2 id="titulo-resumo">Em <em>poucas palavras</em></h2>
+        <p>Um resumo para ajudar na leitura. O que vale é o texto completo, logo abaixo.</p>
+      </div>
+      <ul class="grade">
+        <li class="destaque-card" style="--cor: var(--azul)">
+          <span class="selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v7l-4-2v-5z"/></svg></span>
+          <h3>Só o necessário</h3>
+          <p>Pedimos os dados para criar sua conta e organizar a participação.</p>
+        </li>
+        <li class="destaque-card" style="--cor: var(--verde)">
+          <span class="selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15.5v1.5"/></svg></span>
+          <h3>Sem venda de dados</h3>
+          <p>Suas informações não são vendidas.</p>
+        </li>
+        <li class="destaque-card" style="--cor: var(--amarelo)">
+          <span class="selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <h3>Cuidado com menores</h3>
+          <p>O melhor interesse de crianças e adolescentes vem primeiro.</p>
+        </li>
+        <li class="destaque-card" style="--cor: var(--texto)">
+          <span class="selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 21.5v-2c0-3 2.5-5 5.5-5h6c3 0 5.5 2 5.5 5v2z"/></svg></span>
+          <h3>Você no controle</h3>
+          <p>Consulte, corrija, exclua ou retire o seu consentimento.</p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="corpo largura">
+      <nav class="sumario" aria-label="Sumário da política">
+        <details id="sumario" open>
+          <summary>Nesta página <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ol>
+            <li><a href="#quem">Quem somos</a></li>
+            <li><a href="#dados">Dados que coletamos</a></li>
+            <li><a href="#usos">Para que usamos os dados</a></li>
+            <li><a href="#sensiveis">Dados sensíveis</a></li>
+            <li><a href="#menores">Crianças e adolescentes</a></li>
+            <li><a href="#compartilhamento">Com quem compartilhamos</a></li>
+            <li><a href="#terceiros">Outros serviços e países</a></li>
+            <li><a href="#cookies">Cookies</a></li>
+            <li><a href="#prazo">Por quanto tempo guardamos</a></li>
+            <li><a href="#seguranca">Como protegemos os dados</a></li>
+            <li><a href="#direitos">Seus direitos</a></li>
+            <li><a href="#exercer">Como fazer um pedido</a></li>
+            <li><a href="#alteracoes">Mudanças nesta Política</a></li>
+            <li><a href="#contato">Fale com a gente</a></li>
+          </ol>
+        </details>
+      </nav>
+
+      <div class="texto">
+        <section id="quem">
+          <h2>Quem somos</h2>
+          <p>Esta Política explica como a <strong>Federação Brasileira dos Estudantes (FBE)</strong> trata dados pessoais no site e na plataforma, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+          <p>A FBE é a <strong>controladora</strong> dos dados: é ela quem decide como e para que eles são usados. Esta Política vale junto com os <a href="termos.html">Termos de Uso</a>.</p>
+        </section>
+
+        <section id="dados">
+          <h2>Dados que coletamos</h2>
+          <p><strong>Informados por você no cadastro:</strong></p>
+          <ul>
+            <li>nome completo, e-mail e CPF;</li>
+            <li>nome de usuário e senha;</li>
+            <li>estado, município e instituição de ensino.</li>
+          </ul>
+          <p><strong>Gerados pelo uso:</strong> endereço IP, data e hora de acesso, tipo de navegador e de aparelho, e registros de segurança, como tentativas de login.</p>
+          <p><strong>Enviados por você:</strong> o conteúdo de mensagens, pedidos e denúncias, e os dados de inscrição em eventos ou oportunidades, quando esses recursos estiverem disponíveis.</p>
+          <p>Não pedimos dados de saúde, biometria, origem racial ou religião no cadastro. Se uma atividade precisar de algum deles, como uma informação de acessibilidade em um evento, explicaremos o motivo e pediremos o seu consentimento.</p>
+        </section>
+
+        <section id="usos">
+          <h2>Para que usamos os dados</h2>
+          <p>Cada uso tem uma finalidade e uma base legal prevista na LGPD:</p>
+          <dl class="usos">
+            <div><dt>Criar e manter sua conta</dt><dd>Nome, e-mail, usuário e senha, para você entrar na plataforma.<br><span class="base">Execução dos Termos de Uso</span></dd></div>
+            <div><dt>Confirmar sua identidade</dt><dd>CPF, para evitar contas falsas ou duplicadas.<br><span class="base">Legítimo interesse</span></dd></div>
+            <div><dt>Organizar a representação estudantil</dt><dd>Estado, município e instituição, para planejar ações e levar até você o que é da sua região.<br><span class="base">Consentimento</span></dd></div>
+            <div><dt>Enviar comunicados e convites</dt><dd>E-mail, para avisos sobre a Federação, eventos e oportunidades. Você pode pedir para não receber mais.<br><span class="base">Consentimento</span></dd></div>
+            <div><dt>Proteger a plataforma</dt><dd>Registros de acesso, para prevenir fraudes e abusos.<br><span class="base">Legítimo interesse</span></dd></div>
+            <div><dt>Cumprir a lei e defender direitos</dt><dd>Dados necessários para atender ordens de autoridades ou responder a disputas.<br><span class="base">Obrigação legal e exercício de direitos</span></dd></div>
+          </dl>
+          <p>Não usamos seus dados para finalidades incompatíveis com estas. Se surgir uma nova, avisaremos antes e, quando necessário, pediremos o seu consentimento.</p>
+        </section>
+
+        <section id="sensiveis">
+          <h2>Dados sensíveis</h2>
+          <p>Participar de uma organização estudantil pode revelar posições ou vínculos políticos. A LGPD considera esse tipo de informação um <strong>dado pessoal sensível</strong>, que recebe proteção especial.</p>
+          <p>Por isso, a FBE trata o seu vínculo com a Federação apenas com o seu consentimento específico ou em outra hipótese do artigo 11 da LGPD, não divulga a lista de cadastrados e não a usa para discriminar ninguém.</p>
+        </section>
+
+        <section id="menores">
+          <h2>Crianças e adolescentes</h2>
+          <p>Os dados de quem tem menos de 18 anos são tratados sempre no seu <strong>melhor interesse</strong>, conforme o artigo 14 da LGPD, o Estatuto da Criança e do Adolescente e o ECA Digital (Lei nº 15.211/2025).</p>
+          <ul>
+            <li><strong>Menores de 12 anos:</strong> só com o cadastro feito pelo pai, pela mãe ou pelo responsável legal, com consentimento específico e em destaque.</li>
+            <li><strong>De 12 a 17 anos:</strong> com autorização e acompanhamento de um responsável legal.</li>
+            <li>Coletamos apenas o necessário e não usamos dados de crianças e adolescentes para publicidade comercial.</li>
+          </ul>
+          <p>A FBE pode pedir a confirmação da idade e da autorização, usando os dados dessa verificação só para essa finalidade. O responsável pode consultar, corrigir ou pedir a exclusão dos dados a qualquer momento.</p>
+          <div class="nota"><p>Se você é responsável e sabe de um cadastro feito sem autorização, fale com a gente para que ele seja analisado e, se for o caso, excluído.</p></div>
+        </section>
+
+        <section id="compartilhamento">
+          <h2>Com quem compartilhamos</h2>
+          <p><strong>A FBE não vende seus dados pessoais.</strong> Eles podem ser compartilhados apenas:</p>
+          <ul>
+            <li>com integrantes da Federação que precisem deles para exercer suas funções;</li>
+            <li>com empresas de tecnologia que hospedam e mantêm a plataforma ou enviam e-mails, seguindo nossas instruções;</li>
+            <li>com autoridades públicas e a Justiça, quando a lei ou uma ordem exigir;</li>
+            <li>com parceiros de um evento ou de uma oportunidade, somente se você pedir para participar e for informado antes.</li>
+          </ul>
+        </section>
+
+        <section id="terceiros">
+          <h2>Outros serviços e outros países</h2>
+          <p>O grupo no <strong>WhatsApp</strong> e o perfil no <strong>Instagram</strong> são serviços de outras empresas, com políticas próprias. No grupo, outros participantes podem ver o seu número, nome e foto de perfil, conforme as suas configurações.</p>
+          <p>Algumas imagens do site ficam hospedadas em um serviço externo (iili.io). Ao carregá-las, o seu navegador informa a esse serviço dados técnicos, como o endereço IP.</p>
+          <p>Esses serviços e os fornecedores de tecnologia podem tratar dados <strong>fora do Brasil</strong>. Quando a FBE fizer uma transferência internacional, seguirá o artigo 33 da LGPD e as regras da Agência Nacional de Proteção de Dados (ANPD).</p>
+        </section>
+
+        <section id="cookies">
+          <h2>Cookies e tecnologias parecidas</h2>
+          <p>Hoje, o código do site <strong>não usa cookies de publicidade nem ferramentas de análise de audiência</strong>.</p>
+          <p>Quando o login estiver ativo, poderão ser usados cookies estritamente necessários para manter você conectado com segurança. Se passarmos a usar outros tipos, atualizaremos esta Política e pediremos a sua escolha quando necessário.</p>
+        </section>
+
+        <section id="prazo">
+          <h2>Por quanto tempo guardamos</h2>
+          <ul>
+            <li><strong>Dados da conta:</strong> enquanto ela estiver ativa.</li>
+            <li><strong>Após o encerramento:</strong> são apagados ou anonimizados, salvo o que precisar ser guardado por obrigação legal ou para defesa de direitos, pelo prazo necessário.</li>
+            <li><strong>Registros de acesso:</strong> por 6 meses, seguindo o artigo 15 do Marco Civil da Internet, ou por mais tempo se houver ordem judicial.</li>
+            <li><strong>Dados baseados em consentimento:</strong> até você revogá-lo ou até a finalidade ser cumprida.</li>
+          </ul>
+        </section>
+
+        <section id="seguranca">
+          <h2>Como protegemos os dados</h2>
+          <p>A FBE adota medidas técnicas e administrativas para proteger os dados, como:</p>
+          <ul>
+            <li>conexão criptografada na plataforma;</li>
+            <li>armazenamento das senhas de forma protegida, nunca em texto legível;</li>
+            <li>acesso aos dados limitado a quem precisa deles.</li>
+          </ul>
+          <p>Nenhum sistema é totalmente imune a falhas. Se ocorrer um incidente que possa causar risco ou dano relevante, comunicaremos a ANPD e as pessoas afetadas nos prazos previstos.</p>
+        </section>
+
+        <section id="direitos">
+          <h2>Seus direitos</h2>
+          <p>A LGPD garante que você pode pedir:</p>
+          <ul>
+            <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+            <li>correção de dados incompletos, errados ou desatualizados;</li>
+            <li>anonimização, bloqueio ou exclusão de dados desnecessários, excessivos ou tratados em desacordo com a lei;</li>
+            <li>portabilidade, conforme a regulamentação;</li>
+            <li>exclusão dos dados tratados com o seu consentimento;</li>
+            <li>informação sobre com quem os dados foram compartilhados;</li>
+            <li>informação sobre a possibilidade de não consentir e o que acontece nesse caso;</li>
+            <li>revogação do consentimento, a qualquer momento;</li>
+            <li>oposição a um tratamento que descumpra a lei;</li>
+            <li>revisão de decisões tomadas apenas por sistemas automatizados que afetem seus interesses.</li>
+          </ul>
+        </section>
+
+        <section id="exercer">
+          <h2>Como fazer um pedido</h2>
+          <p>Envie uma mensagem direta ao perfil oficial <a href="https://www.instagram.com/fbeoficial/" target="_blank" rel="noopener">@fbeoficial</a> no Instagram, dizendo o que deseja. O pedido é gratuito. Para proteger você, poderemos confirmar a sua identidade por um meio seguro antes de atender.</p>
+          <p>A confirmação e o acesso aos dados são fornecidos de forma simplificada, imediatamente, ou em uma declaração completa em até 15 dias, como prevê a LGPD. Se não for possível atender um pedido, explicaremos o motivo.</p>
+          <p>Você também pode apresentar uma reclamação à <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener">ANPD</a>.</p>
+          <div class="nota"><p>Não envie senha, CPF ou documentos em comentários, grupos ou mensagens sem que um canal seguro tenha sido combinado.</p></div>
+        </section>
+
+        <section id="alteracoes">
+          <h2>Mudanças nesta Política</h2>
+          <p>Esta Política pode ser atualizada para acompanhar novos recursos ou mudanças na lei. A data no topo da página indica a versão em vigor.</p>
+          <p>Mudanças importantes serão avisadas na plataforma ou por e-mail e, quando a lei exigir, pediremos um novo consentimento.</p>
+        </section>
+
+        <section id="contato">
+          <h2>Fale com a gente</h2>
+          <p>O canal da FBE para dúvidas sobre privacidade e proteção de dados é o perfil oficial <a href="https://www.instagram.com/fbeoficial/" target="_blank" rel="noopener">@fbeoficial</a> no Instagram.</p>
+          <!-- Antes de publicar: acrescente o e-mail de privacidade, o nome do encarregado de dados (se houver) e, se houver, CNPJ e endereço. -->
+        </section>
+      </div>
+    </div>
+
+    <section class="convite largura">
+      <h2>Ficou com alguma <em>dúvida?</em></h2>
+      <p>Fale com a Federação pelo Instagram ou leia também os Termos de Uso.</p>
+      <div class="botoes">
+        <a class="botao cheio" href="https://www.instagram.com/fbeoficial/" target="_blank" rel="noopener">FALAR COM A FBE <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+        <a class="botao vazado" href="termos.html">Ler os Termos de Uso</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="largura">
+    <div class="links">
+      <div><svg class="logo-mini" viewBox="100 75 1360 466" aria-hidden="true"><use href="#marca"/></svg></div>
+      <div>Federação Brasileira dos Estudantes</div>
+      <a href="privacidade.html" aria-current="page"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/></svg>Política de Privacidade</a>
+      <a href="termos.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 13h7M8.5 17h7"/></svg>Termos de Uso</a>
+    </div>
+    <p class="direitos">
+      <span>© 2027 Federação Brasileira dos Estudantes. Todos os direitos reservados.</span>
+      <span>Desenvolvido por Thiago Freitas.</span>
+    </p>
+  </footer>
+
+  <script>
+    const botao = document.getElementById('menu-botao');
+    const menu = document.getElementById('menu');
+    function alternarMenu(abrir) {
+      menu.classList.toggle('aberto', abrir);
+      botao.setAttribute('aria-expanded', abrir);
+      botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+    }
+    botao.addEventListener('click', () => alternarMenu(!menu.classList.contains('aberto')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') alternarMenu(false); });
+
+    // Sumário: recolhido em telas estreitas, aberto nas largas.
+    const sumario = document.getElementById('sumario');
+    const estreita = window.matchMedia('(max-width: 900px)');
+    const ajustar = () => { sumario.open = !estreita.matches; };
+    estreita.addEventListener('change', ajustar);
+    ajustar();
+    sumario.addEventListener('click', (e) => { if (estreita.matches && e.target.closest('a')) sumario.open = false; });
+
+    // Destaca no sumário a seção que está sendo lida.
+    const links = [...sumario.querySelectorAll('a')];
+    const secoes = links.map((a) => document.querySelector(a.hash));
+    function marcar() {
+      let atual = 0;
+      secoes.forEach((s, i) => { if (s.getBoundingClientRect().top < window.innerHeight * 0.3) atual = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) atual = secoes.length - 1;
+      links.forEach((a, i) => (i === atual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    }
+    addEventListener('scroll', marcar, { passive: true });
+    marcar();
+  </script>
+</body>
+</html>
